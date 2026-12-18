@@ -1,0 +1,68 @@
+{
+  "key": "parenting",
+  "name": "育儿",
+  "status": "draft",
+  "created": "2026-10-08",
+  "updated": "2026-10-08",
+  "sources": [
+    {
+      "type": "library-node",
+      "name": "推广营销知识库 / 行业运营资料 / 行业运营·第3片",
+      "id": "s3vXMt0nXoTpYbKd09niU6",
+      "date": "2026-10-08",
+      "note": "覆盖原文 2 篇：《母婴品牌私域运营拆解》（红色小象）、《母婴品牌可优比是如何运营私域？》"
+    }
+  ],
+  "warning": "这条只有「词种子」，不足以单独支撑一篇育儿笔记：缺少宝妈视角的痛点词、场景词、标题句式和合规红线。写之前请先补真实育儿 UGC 语料，或明确告知用户这条配方不全。",
+  "fields": {
+    "人群词": {
+      "values": ["90后/95后新生代妈妈", "母婴家庭"],
+      "source": "library-node:s3vXMt0nXoTpYbKd09niU6，原句：红色小象的受众群体以90后、95后新生代妈妈为主",
+      "note": "仅 1 个有效人群词，用之前建议再补 3-5 个具体身份（如男婴 SME funny 妈妈不同）"
+    },
+    "痛点词": {
+      "values": [],
+      "source": "",
+      "todo": "0 条。原文是品牌私域打法拆解，没有妈妈侧的育儿痛点（夜醒、辅食、过敏、terrible two）。需要宝妈群/问答/评论区真实语料。这条空缺会让写出来的育儿内容假"
+    },
+    "术语品类词": {
+      "values": ["用品", "睡眠", "玩教", "纸品", "喂养", "洗护", "孕产", "母婴洗护", "母婴护理"],
+      "source": "library-node:s3vXMt0nXoTpYbKd09niU6，可优比产品线原文实录 9 个"
+    },
+    "产品词": {
+      "values": ["强生", "贝亲", "红色小象", "青蛙王子", "可优比 KUB"],
+      "source": "library-node:s3vXMt0nXoTpYbKd09niU6，原文出现的品牌名 5 个",
+      "note": "只能作为「已知品牌范围」参考，写稿时不得编造它们的参数、价格、销量"
+    },
+    "场景词": {
+      "values": [],
+      "source": "",
+      "todo": "0 条。需要真实育儿场景语料（夜奶、遛娃、幼儿园分离焦虑、辅食制作等）"
+    },
+    "标题句式": {
+      "values": [],
+      "source": "",
+      "todo": "0 条可用。原文两篇都是「品牌名 + 如何运营私域」的分析型标题，不是育儿内容标题。先用 references/title-formulas.md 的母版 12 公式顶上"
+    },
+    "内容形态词": {
+      "values": [],
+      "source": "",
+      "todo": "无样本，先用 references/vertical-parenting.md 的 5 种脚本模式"
+    },
+    "互动钩子": {
+      "values": [],
+      "source": "",
+      "todo": "无样本，先用 references/vertical-parenting.md 的评论区引导话术"
+    },
+    "合规红线": {
+      "values": [],
+      "source": "",
+      "todo": "0 条。注意：原文提到「医疗广告八不准」但文档在此处被截断，拿不到具体条目，不许脑补。育儿类另有「不做教育承诺」的硬红线，见 references/compliance.md 第 7.6 节"
+    },
+    "可引用数据": {
+      "values": ["2023年中国母婴消费规模预计 37552 亿元"],
+      "source": "library-node:s3vXMt0nXoTpYbKd09niU6 原文",
+      "note": "必须带「2023年预计」口径，不得写成当前值"
+    }
+  }
+}

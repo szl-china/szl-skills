@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "skill": "szl-social-content-studio",
+  "skill_version": "2.0",
+  "updated": "2026-11-24",
+  "policy": {
+    "grain": "只抽结构公式，不抽文案、不抽选题、不搬图",
+    "must_fields": [
+      "name",
+      "pattern",
+      "source"
+    ],
+    "note": "structure 是「怎么搭」的抽象写法（如 痛点→结论→3步→清单），不得写入对标账号的原句、原选题、具体数据；若发现抽出来带原文，应改写为抽象结构后再入库"
+  },
+  "formulas": [
+    {
+      "id": "INT-xhs-001",
+      "name": "小红书干货五段式",
+      "for_platform": [
+        "xhs"
+      ],
+      "for_format": [
+        "图文"
+      ],
+      "for_vertical": [],
+      "scenes": [
+        "干货分享",
+        "经验复盘",
+        "清单攻略"
+      ],
+      "pattern": "标题点明结果+人群 → 首段交代真实处境（谁/何时/什么场景） → 分点给可照做的步骤 → 补一个反面提醒或常见坑 → 结尾互动钩子",
+      "validation_rule": "至少 3 个可执行步骤；首段必须有具体身份或场景；结尾必选一个互动钩子；全篇不得出现极限词",
+      "source": "技能内部沉淀：references/writing-engine.md 6.2 正文结构模板 + references/platform-xhs.md 第 0 节发布前六环",
+      "extracted_at": "2026-10-08",
+      "note": "技能自带的通用结构，非外部对标账号；用户跑过对标账号后优先用外部公式"
+    },
+    {
+      "id": "INT-douyin-001",
+      "name": "短视频口播：钩子→痛点→方案→证据→行动",
+      "for_platform": [
+        "douyin"
+      ],
+      "for_format": [
+        "短视频"
+      ],
+      "for_vertical": [],
+      "scenes": [
+        "知识科普",
+        "产品种草",
+        "经验教训"
+      ],
+      "pattern": "0-3 秒抛结果或反常识结论 → 3-8 秒点出痛点并放大损失 → 给出方案（分 3 步） → 用一个具体证据/数据/亲历细节坐实 → 结尾行动指令+互动提问",
+      "validation_rule": "前 3 秒必须落到结论/痛点/悬念之一；每 5-10 秒给一个新信息点；行动指令不超过 1 个",
+      "source": "技能内部沉淀：references/platform-douyin.md 第二部分 口播脚本框架 + 第五部分 写作检查清单",
+      "extracted_at": "2026-10-08",
+      "note": "搭配 rules 库 douyin-011（发布时段）与 douyin-012（完播分层）一起用"
+    },
+    {
+      "id": "INT-zhihu-001",
+      "name": "知乎长文八段式",
+      "for_platform": [
+        "zhihu"
+      ],
+      "for_format": [
+        "图文"
+      ],
+      "for_vertical": [],
+      "scenes": [
+        "好物推荐",
+        "横评",
+        "深度科普"
+      ],
+      "pattern": "结论先行 → 为什么这个问题值得说 → 评判标准 → 逐个展开（每个带证据） → 不适合谁 → 常见疑问 → 总结 → 声明",
+      "validation_rule": "正文≥200字才能插卡；每篇最多 30 个卡片；禁用跨品牌踩一捧一；末尾保留经验/不构成投资建议类声明",
+      "source": "技能内部沉淀：references/platform-zhihu.md 第 1 节文章八段结构 + 第 5 节质量校验 Checklist + rules 库 zhihu-002/zhihu-003",
+      "extracted_at": "2026-10-08",
+      "note": "带货类回答必须同时过 rules zhihu-002 的规格检查"
+    },
+    {
+      "id": "INT-moments-001",
+      "name": "朋友圈短文案：场景→转折→态度",
+      "for_platform": [
+        "moments"
+      ],
+      "for_format": [
+        "短文案"
+      ],
+      "for_vertical": [],
+      "scenes": [
+        "人设塑造",
+        "情绪共鸣",
+        "轻量种草"
+      ],
+      "pattern": "一句具体生活切片开头（带时间/地点/动作） → 一个转折或自我调侃 → 一句不装的态度收尾 → 可选配图建议",
+      "validation_rule": "不超 3 段；禁用烂梗黑名单（references/platform-moments.md 第 3 节）；emoji 不超过 3 个",
+      "source": "技能内部沉淀：references/platform-moments.md 第 1 节五种文案风格 + 第 3/4 节黑名单与 emoji 规则",
+      "extracted_at": "2026-10-08",
+      "note": "配图建议单独给出，不写在正文里"
+    },
+    {
+      "id": "INT-all-001",
+      "name": "互动钩子六型（全平台通用收尾）",
+      "for_platform": [
+        "xhs",
+        "douyin",
+        "moments",
+        "zhihu"
+      ],
+      "for_format": [
+        "图文",
+        "短视频",
+        "短文案"
+      ],
+      "for_vertical": [],
+      "scenes": [
+        "任何需要拉评论的场景"
+      ],
+      "pattern": "从六型里选一：提问型 / 征集型 / 站队型 / 自嘲型 / 留白型 / 承诺型；必须与前文强相关，不能硬加",
+      "validation_rule": "一篇只用 1 个钩子；不能用道德绑架式互动（如「不转不是」），规则库 all-002、moments-001 明令禁止",
+      "source": "技能内部沉淀：references/writing-engine.md 6.8 + references/platform-xhs.md 第 6 节互动钩子六型",
+      "extracted_at": "2026-10-08",
+      "note": "这是收尾零件，不是整篇结构，与其他公式搭配使用"
+    },
+    {
+      "id": "SF-douyin-001",
+      "name": "栏目分季 · 情景演绎科普型",
+      "account": "中国消防",
+      "homepage": "https://www.douyin.com/user/MS4wLjABAAAAPbpVbV1Tc8GRaWtOpWhRTlxtBO2xi3RXaMDZle-s93M",
+      "for_platform": [
+        "douyin"
+      ],
+      "for_format": [
+        "短视频"
+      ],
+      "for_vertical": [
+        "fire-recruit"
+      ],
+      "scenes": [
+        "安全科普",
+        "队伍日常",
+        "系列化选题"
+      ],
+      "pattern": "用固定栏目名开系列并按季编号 → 单集只讲一个生活化场景里的知识点 → 用固定人设把多季串起来 → 结尾回扣栏目名便于连看",
+      "validation_rule": "必须有可延续的固定栏目名与统一人设；单集只承载一个知识点；官方机构号仅可套栏目结构，不得模仿其官方身份、制服、队徽或机关名称",
+      "source": "2026-11-11 AI 联网检索并打开该抖音主页，读取公开可见的栏目合集列表（呼叫蓝朋友 1-5 季、消防科普每日一讲、微说消防等 15 个合集）归纳；非用户提供链接，核对人：AI",
+      "samples": 15,
+      "extracted_at": "2026-11-11",
+      "note": "国家消防救援局官方抖音账号（抖音号 China119，作品 5000+）。个人 IP 只能借栏目化结构，身份表述另见规则库 douyin-002 与垂类合规红线。"
+    },
+    {
+      "id": "SF-douyin-002",
+      "name": "官方数字前置 · 分类拆解避坑型",
+      "account": "八戒说公考（专注甘肃考编）",
+      "homepage": "https://www.douyin.com/user/MS4wLjABAAAAH8SNOgOzYR3mZnYBBBeTqc_Scyl3h625u9YpVgVlwGY",
+      "for_platform": [
+        "douyin"
+      ],
+      "for_format": [
+        "短视频"
+      ],
+      "for_vertical": [
+        "fire-recruit"
+      ],
+      "scenes": [
+        "招录公告拆解",
+        "报名门槛",
+        "报考避坑",
+        "地域化考情"
+      ],
+      "pattern": "把公告或统计里的具体数字放开头当钩子 → 按人群或类别把数字拆成几块 → 点出报名材料与时间节点上的易错处 → 挂本地化标签收口",
+      "validation_rule": "开头数字必须来自可核验的官方公告或统计并标明年份地区；至少拆成 3 类；不得把第三方整理口径说成官方结论",
+      "source": "2026-11-11 AI 联网检索并打开该抖音主页，读取 8 个按考试类型划分的科普答疑合集与 6 条公开可见作品标题归纳；非用户提供链接，核对人：AI",
+      "samples": 6,
+      "extracted_at": "2026-11-11",
+      "note": "地方考编垂类账号（甘肃，抖音号 1761445946，作品 1000+）。可借鉴『官方数字 → 分类拆解 → 避坑』结构；其橱窗售资料与情绪化打气话术不在借鉴范围。"
+    },
+    {
+      "id": "SF-douyin-003",
+      "name": "工厂日常碎片·情绪短句+固定标签型",
+      "account": "某源头工厂号（示例，账号信息已脱敏）",
+      "homepage": "",
+      "for_platform": [
+        "douyin"
+      ],
+      "for_format": [],
+      "for_vertical": [
+        "general"
+      ],
+      "scenes": [
+        "工厂日常/车间实拍/员工出镜"
+      ],
+      "pattern": "工厂实拍画面(年轻员工出镜) → 一句口语化情绪短句做标题(带~或热梗) → 固定标签四件套(品类+工厂实拍+源头工厂+制造业)",
+      "validation_rule": "必须有真实工厂车间画面和员工出镜;标题是情绪短句不写卖点参数;标签含品类+工厂实拍+源头工厂",
+      "source": "AI 归纳公开可见的工厂类账号作品结构（示例条目，账号信息已脱敏）",
+      "samples": 20,
+      "extracted_at": "2026-11-24",
+      "note": ""
+    },
+    {
+      "id": "SF-douyin-004",
+      "name": "转场卡点玩法·先抓眼球型",
+      "account": "某源头工厂号（示例，账号信息已脱敏）",
+      "homepage": "",
+      "for_platform": [
+        "douyin"
+      ],
+      "for_format": [],
+      "for_vertical": [
+        "general"
+      ],
+      "scenes": [
+        "转场/卡点/特效玩法"
+      ],
+      "pattern": "用转场/分身/卡点/走步舞等玩法在前3秒抓眼球 → 工厂场景做背景 → 标题用'玩一下这个X'的轻口吻",
+      "validation_rule": "必须有明确的转场或卡点动作设计;工厂场景为背景;标题口语化不书面",
+      "source": "AI 归纳公开可见的转场类作品结构（示例条目，账号信息已脱敏）",
+      "samples": 5,
+      "extracted_at": "2026-11-24",
+      "note": ""
+    }
+  ],
+  "accounts": [
+    {
+      "account": "中国消防",
+      "platform": "douyin",
+      "homepage": "https://www.douyin.com/user/MS4wLjABAAAAPbpVbV1Tc8GRaWtOpWhRTlxtBO2xi3RXaMDZle-s93M",
+      "added": "2026-11-11"
+    },
+    {
+      "account": "八戒说公考（专注甘肃考编）",
+      "platform": "douyin",
+      "homepage": "https://www.douyin.com/user/MS4wLjABAAAAH8SNOgOzYR3mZnYBBBeTqc_Scyl3h625u9YpVgVlwGY",
+      "added": "2026-11-11"
+    }
+  ]
+}

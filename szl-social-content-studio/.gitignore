@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.zip
+.DS_Store
+.idea/
+.vscode/
+
+# 私有资料目录：使用者自己喂的产品/客户数据，永不入库
+knowledge-base/
